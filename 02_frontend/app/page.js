@@ -10,10 +10,10 @@ export default function Page() {
   useEffect(() => {
     async function getCakes() {
       try {
-        // ตรวจสอบว่า NEXT_PUBLIC_API_HOST ถูกตั้งค่าใน .env
+
         const apiHost = process.env.NEXT_PUBLIC_API_HOST;
         
-        // เรียก API จากพอร์ต 3001
+
         const res = await fetch(`${apiHost}/cakes`, { cache: "no-store" });
         
         if (!res.ok) throw new Error(`Failed to fetch: ${res.status} ${res.statusText}`);
@@ -21,7 +21,7 @@ export default function Page() {
         const data = await res.json();
         setRows(data);
       } catch (err) {
-        // หากเกิดข้อผิดพลาดในการเชื่อมต่อ
+
         setError(err.message);
       } finally {
         setLoading(false);
@@ -31,7 +31,7 @@ export default function Page() {
     getCakes();
   }, []);
 
-  // --- UI การโหลดและข้อผิดพลาด ---
+
 
   if (loading) {
     return (
@@ -49,7 +49,7 @@ export default function Page() {
     );
   }
 
-  // --- UI การแสดงผลข้อมูลเค้ก ---
+
   return (
     <main className="container">
       <header className="header">
